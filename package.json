@@ -1,38 +1,87 @@
 {
   "name": "vanilla-infinite-marquee",
-  "version": "1.0.15",
+  "version": "2.0.0",
+  "description": "Lightweight infinite horizontal & vertical marquee for vanilla JS, React and Next.js. CSS-driven animation, TypeScript types, SSR-safe React component.",
   "author": "Vahan Baghdasaryan",
   "license": "MIT",
   "type": "module",
-  "description": "Infinite Horizontal & Vertical Marquee animation based on CSS and controlled with JS",
-  "main": "./infinite-marquee.mjs",
-  "types": "types/infinite-marquee.d.ts",
-  "module": "./infinite-marquee.mjs",
+  "homepage": "https://github.com/Vahan0799/infinite-marquee#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Vahan0799/infinite-marquee"
+    "url": "git+https://github.com/Vahan0799/infinite-marquee.git"
   },
+  "bugs": {
+    "url": "https://github.com/Vahan0799/infinite-marquee/issues"
+  },
+  "main": "./infinite-marquee.mjs",
+  "module": "./infinite-marquee.mjs",
+  "types": "./types/infinite-marquee.d.ts",
+  "unpkg": "./infinite-marquee.umd.js",
+  "jsdelivr": "./infinite-marquee.umd.js",
   "exports": {
     ".": {
+      "types": "./types/infinite-marquee.d.ts",
       "default": "./infinite-marquee.mjs"
     },
-    "./css": "./infinite-marquee.css"
+    "./react": {
+      "import": {
+        "types": "./react/index.d.ts",
+        "default": "./react/index.mjs"
+      },
+      "require": {
+        "types": "./react/index.d.cts",
+        "default": "./react/index.cjs"
+      }
+    },
+    "./css": "./infinite-marquee.css",
+    "./infinite-marquee.css": "./infinite-marquee.css",
+    "./infinite-marquee.scss": "./infinite-marquee.scss",
+    "./umd": "./infinite-marquee.umd.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "infinite-marquee.mjs",
+    "infinite-marquee.umd.js",
+    "infinite-marquee.css",
+    "infinite-marquee.scss",
+    "types",
+    "react"
+  ],
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   },
   "keywords": [
     "marquee",
     "infinite-marquee",
+    "react-marquee",
+    "nextjs-marquee",
     "css-marquee",
-    "infinite-scroll",
-    "horizontal-scrolling-carousels",
-    "vertical-scrolling-carousels",
-    "horizontal-scroll",
-    "vertical-scroll",
     "vertical-marquee",
     "horizontal-marquee",
+    "infinite-scroll",
+    "infinite-slider",
+    "logo-slider",
+    "ticker",
+    "news-ticker",
+    "scrolling-text",
     "carousel",
     "slider",
-    "ticker",
-    "js",
-    "vanillajs"
+    "animation",
+    "react",
+    "nextjs",
+    "react-component",
+    "typescript",
+    "vanilla-js",
+    "vanillajs",
+    "no-dependencies"
   ]
 }

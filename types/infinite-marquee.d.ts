@@ -1,3 +1,5 @@
+type Direction = 'left' | 'right' | 'top' | 'bottom';
+type ScrollType = 'horizontal' | 'vertical';
 interface MarqueeCallbacks {
     beforeInit?: () => void;
     afterInit?: () => void;
@@ -9,14 +11,14 @@ interface GapOptions {
     horizontal?: string;
 }
 interface MobileSettings {
-    direction?: 'left' | 'right' | 'top' | 'bottom';
+    direction?: Direction;
     speed?: number;
     gap?: GapOptions;
     spaceBetween?: string;
 }
-interface InfiniteMarqueeOptions {
-    element: string | HTMLElement | HTMLElement[];
-    direction?: 'left' | 'right' | 'top' | 'bottom';
+/** Every option except `element` – shared by the vanilla class and the React component */
+interface MarqueeOptions {
+    direction?: Direction;
     spaceBetween?: string;
     gap?: GapOptions;
     speed?: number;
@@ -34,12 +36,12 @@ interface InfiniteMarqueeOptions {
     on?: MarqueeCallbacks;
     debugging?: boolean;
 }
-
-declare function debounce<T extends (...args: any[]) => void>(fn: T, delay?: number): (...args: Parameters<T>) => void;
-
-declare class InfiniteMarquee {
-    element: HTMLElement | HTMLElement[];
-    direction: string;
+interface InfiniteMarqueeOptions extends MarqueeOptions {
+    element: string | HTMLElement | HTMLElement[] | NodeListOf<HTMLElement>;
+}
+/** Options after defaults are applied */
+interface MarqueeSettings {
+    direction: Direction;
     spaceBetween: string;
     gap: Required<GapOptions>;
     speed: number;
@@ -56,15 +58,35 @@ declare class InfiniteMarquee {
     destroyOnMobile: boolean;
     elementClass: string;
     on: MarqueeCallbacks;
-    scrollType: 'horizontal' | 'vertical';
+    scrollType: ScrollType;
     debugging: boolean;
+}
+
+declare function debounce<T extends (...args: any[]) => void>(fn: T, delay?: number): (...args: Parameters<T>) => void;
+
+interface InfiniteMarquee extends MarqueeSettings {
+}
+declare class InfiniteMarquee {
+    element: HTMLElement | HTMLElement[];
     animateMotion: boolean;
     isMarqueeInitialized: boolean;
+    isDestroyed: boolean;
+    /** @internal "(max-width: breakpoint)" query, shared by animation and responsive destroy */
+    media?: MediaQueryList;
+    /** @internal aborts every listener added by the current init() */
+    session?: AbortController;
+    /** @internal aborts the responsive (destroyOnMobile/Desktop) listener */
+    lifecycle?: AbortController;
     constructor(options: InfiniteMarqueeOptions);
     init(): void;
+    /** Reverts the DOM to its original state and removes the animation listeners (can be re-initialized with init()) */
+    teardown(): void;
+    /** Permanently destroys the instance: reverts the DOM and removes every listener */
+    destroy(): void;
     pause(el?: HTMLElement | HTMLElement[]): void;
     resume(el?: HTMLElement | HTMLElement[]): void;
     debounce: typeof debounce;
 }
 
 export { InfiniteMarquee as default };
+export type { Direction, GapOptions, InfiniteMarqueeOptions, MarqueeCallbacks, MarqueeOptions, MarqueeSettings, MobileSettings, ScrollType };

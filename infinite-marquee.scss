@@ -1,12 +1,12 @@
-/**
- * Infinite Marquee 1.0.15
+/*!
+ * Infinite Marquee 2.0.0
  * Infinite Horizontal & Vertical Marquee animation based on CSS and controlled with JS
  *
- * Copyright 2026 Vahan Baghdasaryan
+ * Copyright 2023 Vahan Baghdasaryan
  *
  * Released under the MIT License
  *
- * Released on: Janurary 3, 2026
+ * Released on: December 21, 2026
  */
 
 
@@ -24,6 +24,7 @@
     }
 
     &-inner {
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: space-around;
